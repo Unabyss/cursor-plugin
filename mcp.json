@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "unabyss": {
+      "type": "http",
+      "url": "https://mcp.unabyss.com/"
+    }
+  }
+}

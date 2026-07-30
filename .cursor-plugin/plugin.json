@@ -1,0 +1,23 @@
+{
+  "name": "unabyss",
+  "displayName": "Unabyss",
+  "version": "1.0.0",
+  "description": "Persistent personal context for Cursor agents - preferences, projects, and connected sources via the Unabyss MCP.",
+  "author": {
+    "name": "Unabyss",
+    "email": "support@unabyss.com"
+  },
+  "homepage": "https://unabyss.com",
+  "repository": "https://github.com/Unabyss/cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "unabyss",
+    "mcp",
+    "context",
+    "memory",
+    "personal-context",
+    "integrations",
+    "productivity"
+  ],
+  "logo": "assets/logo.svg"
+}

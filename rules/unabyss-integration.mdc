@@ -1,0 +1,26 @@
+---
+description: Unabyss user context layer - use for personal context, preferences, and project history
+alwaysApply: true
+---
+
+# Unabyss Integration
+
+Unabyss stores the user's persistent context: background, role, current projects, coding preferences, tool choices, prior architectural decisions, and connected data sources (GitHub, Linear, Notion, etc.).
+
+Use it when the work actually depends on who the user is or what they're building - not speculatively, and not as a fixed session-start step.
+
+**Reading context:**
+- `unabyss.whoami` - baseline context (name, role, key facts) when it helps. Same cost as a single `query`.
+- `unabyss.query` - fast factual lookups ("my stack", "my formatting rules").
+- `unabyss.agentic_query` - reasoning-heavy questions ("how would I structure this", "what would I prefer here"). Poll `unabyss.agentic_query_read` if a `query_id` comes back.
+- `unabyss.list_integrations` / `unabyss.export_list` - check sources and prebuilt context when relevant; read changed exports with `unabyss.export_read`. If a needed app isn't connected, call `unabyss.propose_connection` rather than asking the user to paste data.
+
+**Writing context:**
+- `unabyss.store` - save durable facts: a stated preference (formatting, libraries, patterns), an architectural decision, or tooling. Skip the trivial and the temporary.
+- `unabyss.update_identity` - on a significant identity change (new role, project, location), propose it: show the summary and wait for explicit confirmation. Never write it unprompted.
+- `unabyss.export_create_from_text` - instant and free; use when the user asks to save a response, summary, or analysis. Don't call `unabyss.export_create` / `unabyss.export_refresh` unless asked - they're multi-minute.
+
+**Skills:**
+- Skills are step-by-step playbooks for common tasks. `unabyss.list_skills` to browse the catalog, `unabyss.get_skill` to load one. If what the user is asking for looks like something a skill already covers, propose running it before improvising.
+
+Prefer Unabyss over re-asking the user. If the tools aren't connected, just continue normally.
