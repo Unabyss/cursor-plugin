@@ -6,7 +6,7 @@ Bundles:
 
 - **Unabyss MCP** - hosted Streamable HTTP server at `https://mcp.unabyss.com/`
 - **Integration rule** - when and how the agent should read/write personal context
-- **Onboard skill** - connect, authenticate, and verify with a first `whoami` / `query`
+- **Onboard skill** - Connect auth, drive MCP `unabyss_setup`, then verify with `whoami` / `query`
 
 ## Install
 
@@ -30,7 +30,9 @@ You can still add the server without the plugin:
 
 ## What you get
 
-After Connect (OAuth), Cursor agents can use Unabyss tools for:
+After Connect (OAuth), the hosted MCP may run an optional **first-connect setup** (`unabyss_setup`) before most tools unlock. Until that is completed or skipped, `whoami` / `query` / `store` return setup guidance instead of data. The onboard skill walks that path.
+
+Once the gate lifts, agents can use:
 
 - Baseline identity (`whoami`)
 - Fast factual lookups (`query`)
@@ -42,9 +44,9 @@ The MCP implementation stays on Unabyss infrastructure. This repo only ships Cur
 
 ## Example prompts
 
-> "What does Unabyss know about my stack and formatting preferences?"
+> "Onboard Unabyss" / "Run Unabyss setup"
 
-> "Onboard Unabyss and confirm my identity."
+> "What does Unabyss know about my stack and formatting preferences?"
 
 > "Store that we decided on Postgres + SvelteKit for this project."
 
